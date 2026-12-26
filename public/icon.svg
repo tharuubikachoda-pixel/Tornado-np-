@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.65" />
+      <stop offset="55%" stop-color="#0B1220" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#070B14" stop-opacity="1" />
+    </radialGradient>
+    <linearGradient id="bolt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="45%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="50%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#070B14" />
+  <rect width="512" height="512" fill="url(#bgGlow)" />
+  <g transform="translate(256 256)">
+    <!-- Outer electric shield halo -->
+    <circle r="176" fill="none" stroke="#2563EB" stroke-opacity="0.28" stroke-width="6" />
+    <circle r="154" fill="none" stroke="#3B82F6" stroke-opacity="0.18" stroke-width="2" />
+    <!-- Stylized Tornado Vortex -->
+    <path d="M-126 -108 C-58 -142 66 -142 128 -104 C76 -84 -52 -82 -106 -54 C-122 -46 -136 -74 -126 -108 Z" fill="url(#ring)" />
+    <path d="M-104 -46 C-38 -74 52 -74 106 -44 C56 -22 -40 -22 -84 2 C-98 10 -116 -18 -104 -46 Z" fill="url(#bolt)" />
+    <path d="M-76 14 C-22 -10 46 -8 82 14 C40 34 -24 34 -56 54 C-68 62 -86 38 -76 14 Z" fill="url(#ring)" opacity="0.95" />
+    <path d="M-46 68 C-10 52 34 54 58 72 C28 88 -12 88 -32 104 C-40 110 -54 88 -46 68 Z" fill="url(#bolt)" />
+    <path d="M-20 118 C-4 108 18 110 30 120 C14 138 -4 148 -14 156 C-20 144 -24 128 -20 118 Z" fill="#93C5FD" />
+    <!-- Accent spark slashes -->
+    <path d="M114 -122 L140 -146" stroke="#93C5FD" stroke-width="8" stroke-linecap="round" />
+    <path d="M-124 88 L-148 110" stroke="#3B82F6" stroke-width="7" stroke-linecap="round" />
+  </g>
+</svg>

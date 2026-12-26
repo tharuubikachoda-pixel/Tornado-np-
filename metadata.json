@@ -1,0 +1,8 @@
+{
+  "name": "BooyahArena",
+  "description": "Competitive Free Fire tournament platform with player wallet, match lobbies, room management, leaderboards, and full admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

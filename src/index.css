@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    --brand-bg: #060b11;
+    --brand-surface: #0c1520;
+    --brand-primary: #06b6d4;
+    --brand-primary-hover: #22d3ee;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #060b11;
+    color: #f1f5f9;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #060b11;
+    color: #f1f5f9;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* =====================================================================
+   Live AI Photo Theme Engine overrides (active when admin publishes one)
+   ===================================================================== */
+html[data-custom-theme="on"],
+html[data-custom-theme="on"] body {
+  background-color: var(--app-bg) !important;
+  color: var(--app-text) !important;
+}
+
+html[data-custom-theme="on"] h1,
+html[data-custom-theme="on"] h2,
+html[data-custom-theme="on"] h3,
+html[data-custom-theme="on"] .font-display {
+  font-family: var(--app-font-display) !important;
+}
+
+/* Backgrounds */
+html[data-custom-theme="on"] .bg-\[\#060B11\],
+html[data-custom-theme="on"] .bg-\[\#070B14\],
+html[data-custom-theme="on"] .bg-\[\#0F0F0F\] {
+  background-color: var(--app-bg) !important;
+}
+
+html[data-custom-theme="on"] .bg-\[\#0C1520\],
+html[data-custom-theme="on"] .bg-\[\#0B1220\],
+html[data-custom-theme="on"] .bg-\[\#141414\],
+html[data-custom-theme="on"] .bg-\[\#161616\],
+html[data-custom-theme="on"] .bg-\[\#181818\] {
+  background-color: var(--app-surface) !important;
+}
+
+html[data-custom-theme="on"] .bg-\[\#132234\],
+html[data-custom-theme="on"] .bg-\[\#1A1A1A\],
+html[data-custom-theme="on"] .bg-\[\#222222\],
+html[data-custom-theme="on"] .bg-\[\#252525\] {
+  background-color: var(--app-surface-alt) !important;
+}
+
+/* Primary fills & gradients */
+html[data-custom-theme="on"] .bg-cyan-500,
+html[data-custom-theme="on"] .bg-cyan-400,
+html[data-custom-theme="on"] .bg-emerald-500,
+html[data-custom-theme="on"] .bg-\[\#10B981\] {
+  background-color: var(--app-primary) !important;
+  color: var(--app-on-primary) !important;
+  box-shadow: var(--app-shadow-glow);
+}
+
+html[data-custom-theme="on"] .hover\:bg-cyan-400:hover,
+html[data-custom-theme="on"] .hover\:bg-cyan-500:hover {
+  background-color: var(--app-primary-hover) !important;
+}
+
+html[data-custom-theme="on"] .from-cyan-500 {
+  background-image: linear-gradient(135deg, var(--app-primary), var(--app-primary-hover)) !important;
+  color: var(--app-on-primary) !important;
+  box-shadow: var(--app-shadow-glow);
+}
+
+html[data-custom-theme="on"] .bg-cyan-500\/10,
+html[data-custom-theme="on"] .bg-cyan-500\/15 {
+  background-color: var(--app-primary-soft) !important;
+}
+
+html[data-custom-theme="on"] .bg-cyan-500\/20,
+html[data-custom-theme="on"] .bg-cyan-500\/25 {
+  background-color: var(--app-primary-soft-2) !important;
+}
+
+/* Accent text */
+html[data-custom-theme="on"] .text-cyan-400,
+html[data-custom-theme="on"] .text-cyan-300,
+html[data-custom-theme="on"] .text-cyan-200,
+html[data-custom-theme="on"] .text-\[\#10B981\] {
+  color: var(--app-primary) !important;
+}
+
+html[data-custom-theme="on"] .text-cyan-200\/80,
+html[data-custom-theme="on"] .text-cyan-200\/75,
+html[data-custom-theme="on"] .text-cyan-200\/90 {
+  color: var(--app-muted) !important;
+}
+
+html[data-custom-theme="on"] .text-\[\#060B11\] {
+  color: var(--app-on-primary) !important;
+}
+
+html[data-custom-theme="on"] .text-slate-100,
+html[data-custom-theme="on"] .text-slate-200,
+html[data-custom-theme="on"] .text-white {
+  color: var(--app-text) !important;
+}
+
+html[data-custom-theme="on"] .text-slate-400,
+html[data-custom-theme="on"] .text-slate-500 {
+  color: var(--app-muted) !important;
+}
+
+/* Borders */
+html[data-custom-theme="on"] .border-cyan-500\/20,
+html[data-custom-theme="on"] .border-cyan-500\/25,
+html[data-custom-theme="on"] .border-cyan-500\/30,
+html[data-custom-theme="on"] .border-cyan-500\/35,
+html[data-custom-theme="on"] .border-cyan-500\/40,
+html[data-custom-theme="on"] .border-cyan-400\/40 {
+  border-color: var(--app-primary-border) !important;
+}
+
+html[data-custom-theme="on"] .border-white\/10,
+html[data-custom-theme="on"] .border-white\/15 {
+  border-color: var(--app-border) !important;
+}
+
+/* Dynamic corner radius across the app */
+html[data-custom-theme="on"] .rounded-2xl {
+  border-radius: var(--app-radius-card) !important;
+}
+
+html[data-custom-theme="on"] .rounded-xl {
+  border-radius: var(--app-radius-btn) !important;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 22s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee:active {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 160px;
+}

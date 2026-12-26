@@ -1,0 +1,634 @@
+{
+  "entities": {
+    "TestConnection": {
+      "title": "TestConnection",
+      "description": "Connectivity check document.",
+      "type": "object",
+      "properties": {
+        "ok": { "type": "boolean" }
+      }
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user profile with PII and wallet balances.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "ffUid": { "type": "string", "minLength": 6, "maxLength": 16, "pattern": "^[0-9]{6,16}$" },
+        "ffName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "avatarUrl": { "type": "string", "maxLength": 65000 },
+        "bio": { "type": "string", "maxLength": 200 },
+        "depositBalance": { "type": "number" },
+        "winningBalance": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "referralCode": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "referredBy": { "type": "string", "maxLength": 24 },
+        "warningCount": { "type": "number" },
+        "lastWarning": { "type": "string", "maxLength": 200 },
+        "lastCreditChallengeId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "ffUid", "ffName", "depositBalance", "winningBalance", "verified", "blocked", "referralCode", "createdAt", "updatedAt"]
+    },
+    "PublicPlayer": {
+      "title": "PublicPlayer",
+      "description": "Non-PII player stats for public leaderboards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ffUid": { "type": "string", "minLength": 6, "maxLength": 16, "pattern": "^[0-9]{6,16}$" },
+        "ffName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "avatarUrl": { "type": "string", "maxLength": 65000 },
+        "verified": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "matchesPlayed": { "type": "number" },
+        "matchesWon": { "type": "number" },
+        "totalKills": { "type": "number" },
+        "totalEarnings": { "type": "number" },
+        "points": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "ffUid", "ffName", "verified", "blocked", "matchesPlayed", "matchesWon", "totalKills", "totalEarnings", "points", "createdAt", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Public tournament metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["upcoming", "live", "completed", "cancelled"] },
+        "feeType": { "type": "string", "enum": ["free", "paid"] },
+        "teamMode": { "type": "string", "enum": ["solo", "duo", "squad"] },
+        "gameMode": { "type": "string", "enum": ["br", "clash_squad"] },
+        "entryFee": { "type": "number" },
+        "prizePool": { "type": "number" },
+        "perKillReward": { "type": "number" },
+        "maxPlayers": { "type": "number" },
+        "joinedCount": { "type": "number" },
+        "mapName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "scheduledAt": { "type": "string", "maxLength": 60 },
+        "roomPublished": { "type": "boolean" },
+        "rulesSummary": { "type": "string", "maxLength": 500 },
+        "bannerUrl": { "type": "string", "maxLength": 65000 },
+        "gameId": { "type": "string", "maxLength": 128 },
+        "gameName": { "type": "string", "maxLength": 60 },
+        "resultsPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "status", "feeType", "teamMode", "gameMode", "entryFee", "prizePool", "perKillReward", "maxPlayers", "joinedCount", "mapName", "scheduledAt", "roomPublished", "resultsPublished", "createdAt", "updatedAt"]
+    },
+    "RoomSecret": {
+      "title": "RoomSecret",
+      "description": "Protected custom room ID and password for joined players.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomId": { "type": "string", "maxLength": 30 },
+        "roomPassword": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "roomId", "roomPassword", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "User tournament entry record.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slotNumber": { "type": "number" },
+        "ffUid": { "type": "string", "minLength": 6, "maxLength": 16 },
+        "ffName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "teamName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "partnerNames": { "type": "array" },
+        "partnerUids": { "type": "array" },
+        "paidAmount": { "type": "number" },
+        "promoCodeUsed": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["joined", "refunded", "disqualified"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "userId", "slotNumber", "ffUid", "ffName", "teamName", "partnerNames", "paidAmount", "status", "createdAt"]
+    },
+    "PublicRoster": {
+      "title": "PublicRoster",
+      "description": "Publicly visible slot entry without payment metadata.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slotNumber": { "type": "number" },
+        "ffUid": { "type": "string", "minLength": 6, "maxLength": 16 },
+        "ffName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "teamName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "partnerUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["joined", "refunded", "disqualified"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "userId", "slotNumber", "ffUid", "ffName", "teamName", "status", "createdAt"]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "Published tournament scoreboard entry.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ffUid": { "type": "string", "minLength": 6, "maxLength": 16 },
+        "ffName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "rank": { "type": "number" },
+        "kills": { "type": "number" },
+        "killPoints": { "type": "number" },
+        "prizeWon": { "type": "number" },
+        "payoutCredited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "userId", "ffUid", "ffName", "rank", "kills", "killPoints", "prizeWon", "payoutCredited", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Wallet ledger entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["deposit", "withdrawal", "entry_fee", "prize_won", "refund", "promo_bonus", "referral_bonus", "admin_adjustment", "topup", "marketplace"] },
+        "amount": { "type": "number" },
+        "direction": { "type": "string", "enum": ["credit", "debit"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "completed", "refunded"] },
+        "referenceId": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "amount", "direction", "status", "referenceId", "description", "createdAt"]
+    },
+    "DepositRequest": {
+      "title": "DepositRequest",
+      "description": "User deposit verification request.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "utrNumber": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "promoCode": { "type": "string", "maxLength": 30 },
+        "proofImageUrl": { "type": "string", "maxLength": 65000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amount", "method", "utrNumber", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "User payout withdrawal request.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "accountDetails": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "qrImageUrl": { "type": "string", "maxLength": 65000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amount", "method", "accountDetails", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "1v1 Lone Wolf or 4v4 Clash Squad custom room challenge.",
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string", "enum": ["lonewolf", "clash_squad"] },
+        "teamLabel": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "gameId": { "type": "string", "maxLength": 128 },
+        "gameName": { "type": "string", "maxLength": 60 },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "creatorUid": { "type": "string", "minLength": 6, "maxLength": 16 },
+        "opponentId": { "type": "string", "maxLength": 128 },
+        "opponentName": { "type": "string", "maxLength": 40 },
+        "opponentUid": { "type": "string", "maxLength": 16 },
+        "creatorPartnerUids": { "type": "array" },
+        "opponentPartnerUids": { "type": "array" },
+        "entryCoins": { "type": "number" },
+        "winningCoins": { "type": "number" },
+        "rounds": { "type": "number" },
+        "throwableLimit": { "type": "string", "enum": ["Yes", "No"] },
+        "characterSkill": { "type": "string", "enum": ["Yes", "No"] },
+        "headshotMode": { "type": "string", "enum": ["Yes", "No"] },
+        "gunAttribute": { "type": "string", "enum": ["Yes", "No"] },
+        "csCoins": { "type": "string", "enum": ["Default", "9980"] },
+        "revival": { "type": "string", "enum": ["Yes", "No"] },
+        "loadout": { "type": "string", "enum": ["Yes", "No"] },
+        "compulsoryWeapon": { "type": "string", "maxLength": 160 },
+        "compulsoryArmour": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["open", "matched", "completed", "cancelled"] },
+        "roomPublished": { "type": "boolean" },
+        "matchedAt": { "type": "string", "maxLength": 60 },
+        "roomDeadlineAt": { "type": "string", "maxLength": 60 },
+        "roomDeadlineTs": { "type": "string", "format": "date-time" },
+        "winnerId": { "type": "string", "maxLength": 128 },
+        "resultProofUrl": { "type": "string", "maxLength": 65000 },
+        "resultHistoryProofUrl": { "type": "string", "maxLength": 65000 },
+        "resultReporterId": { "type": "string", "maxLength": 128 },
+        "resultReporterOutcome": { "type": "string", "enum": ["win", "loss"] },
+        "resultReportedAt": { "type": "string", "maxLength": 60 },
+        "resultNote": { "type": "string", "maxLength": 200 },
+        "creatorOutcome": { "type": "string", "enum": ["win", "loss"] },
+        "creatorVictoryPhoto": { "type": "string", "maxLength": 65000 },
+        "creatorHistoryPhoto": { "type": "string", "maxLength": 65000 },
+        "creatorReportedAt": { "type": "string", "maxLength": 60 },
+        "creatorNote": { "type": "string", "maxLength": 200 },
+        "opponentOutcome": { "type": "string", "enum": ["win", "loss"] },
+        "opponentVictoryPhoto": { "type": "string", "maxLength": 65000 },
+        "opponentHistoryPhoto": { "type": "string", "maxLength": 65000 },
+        "opponentReportedAt": { "type": "string", "maxLength": 60 },
+        "opponentNote": { "type": "string", "maxLength": 200 },
+        "refundStatus": { "type": "string", "enum": ["none", "auto_expired", "refunded"] },
+        "autoRefundClaimedBy": { "type": "array" },
+        "payoutStatus": { "type": "string", "enum": ["none", "auto_loser_conceded", "admin_settled", "refunded"] },
+        "payoutClaimed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mode", "teamLabel", "creatorId", "creatorName", "creatorUid", "entryCoins", "winningCoins", "rounds", "throwableLimit", "characterSkill", "headshotMode", "gunAttribute", "status", "roomPublished", "createdAt", "updatedAt"]
+    },
+    "ChallengeRoomSecret": {
+      "title": "ChallengeRoomSecret",
+      "description": "Protected Room ID and Password for matched challenge players.",
+      "type": "object",
+      "properties": {
+        "challengeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomId": { "type": "string", "maxLength": 30 },
+        "roomPassword": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["challengeId", "roomId", "roomPassword", "updatedAt"]
+    },
+    "RoomShare": {
+      "title": "RoomShare",
+      "description": "Private shareable Room ID & Password record so teammates can view room credentials via share code.",
+      "type": "object",
+      "properties": {
+        "shareCode": { "type": "string", "minLength": 8, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchType": { "type": "string", "enum": ["tournament", "challenge"] },
+        "matchId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomId": { "type": "string", "maxLength": 30 },
+        "roomPassword": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shareCode", "matchType", "matchId", "matchTitle", "ownerId", "roomId", "roomPassword", "createdAt", "updatedAt"]
+    },
+    "PromoCode": {
+      "title": "PromoCode",
+      "description": "Promotional discount or bonus code.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "discountType": { "type": "string", "enum": ["flat_bonus", "entry_discount"] },
+        "value": { "type": "number" },
+        "maxUses": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "expiresAt": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "value", "maxUses", "usedCount", "active", "expiresAt", "createdAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Home dashboard promotional slider banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "subtitle": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "imageUrl": { "type": "string", "maxLength": 65000 },
+        "ctaLabel": { "type": "string", "maxLength": 40 },
+        "targetTab": { "type": "string", "maxLength": 60 },
+        "linkUrl": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "imageUrl", "ctaLabel", "targetTab", "active", "order", "createdAt"]
+    },
+    "Game": {
+      "title": "Game",
+      "description": "Admin-managed game categories displayed in Tournaments and Challenges.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "joinFieldLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 65000 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "gameType": { "type": "string", "enum": ["tournament", "challenge", "both"] },
+        "challengeSettings": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "joinFieldLabel", "sortOrder", "active", "gameType", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User or broadcast notification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "category": { "type": "string", "enum": ["match", "wallet", "system", "promo"] },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "readBy", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Player support ticket.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "replies": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "subject", "status", "replies", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global platform configuration and policy text.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "currencySymbol": { "type": "string", "minLength": 1, "maxLength": 6 },
+        "minDeposit": { "type": "number" },
+        "minWithdrawal": { "type": "number" },
+        "referralBonus": { "type": "number" },
+        "supportEmail": { "type": "string", "maxLength": 120 },
+        "maintenanceMode": { "type": "boolean" },
+        "announcementText": { "type": "string", "maxLength": 500 },
+        "alertSeverity": { "type": "string", "enum": ["info", "warning", "urgent"] },
+        "depositQrUrl": { "type": "string", "maxLength": 65000 },
+        "enableTopup": { "type": "boolean" },
+        "enableMarketplace": { "type": "boolean" },
+        "challengeCommissionPct": { "type": "number" },
+        "challengeRoomTimeoutMins": { "type": "number" },
+        "challengeAllowedModes": { "type": "string", "maxLength": 60 },
+        "challengeDefaultRounds": { "type": "number" },
+        "challengeMinEntry": { "type": "number" },
+        "challengeDefaultThrowable": { "type": "string", "enum": ["Yes", "No"] },
+        "challengeDefaultSkill": { "type": "string", "enum": ["Yes", "No"] },
+        "challengeDefaultHeadshot": { "type": "string", "enum": ["Yes", "No"] },
+        "challengeDefaultGunAttr": { "type": "string", "enum": ["Yes", "No"] },
+        "challengeRulesText": { "type": "string", "maxLength": 3000 },
+        "challengeCsRulesText": { "type": "string", "maxLength": 3000 },
+        "challengeLwRulesText": { "type": "string", "maxLength": 3000 },
+        "marketCommissionFlat": { "type": "number" },
+        "diamondRatePer100": { "type": "number" },
+        "logoUrl": { "type": "string", "maxLength": 65000 },
+        "aiSupportEnabled": { "type": "boolean" },
+        "aiSupportBotName": { "type": "string", "maxLength": 60 },
+        "aiSupportGreeting": { "type": "string", "maxLength": 300 },
+        "aiSupportHours": { "type": "string", "maxLength": 60 },
+        "aiSupportFaq": { "type": "string", "maxLength": 2000 },
+        "staffRoles": { "type": "string", "maxLength": 1000 },
+        "apkDownloadUrl": { "type": "string", "maxLength": 500 },
+        "customThemeJson": { "type": "string", "maxLength": 1500 },
+        "rulesText": { "type": "string", "maxLength": 4000 },
+        "aboutText": { "type": "string", "maxLength": 4000 },
+        "privacyText": { "type": "string", "maxLength": 4000 },
+        "termsText": { "type": "string", "maxLength": 4000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "currencySymbol", "minDeposit", "minWithdrawal", "referralBonus", "supportEmail", "maintenanceMode", "rulesText", "aboutText", "privacyText", "termsText", "updatedAt"]
+    },
+    "TopupPackage": {
+      "title": "TopupPackage",
+      "description": "Free Fire Diamond topup package managed by admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "diamonds": { "type": "number" },
+        "bonusLabel": { "type": "string", "maxLength": 40 },
+        "price": { "type": "number" },
+        "badge": { "type": "string", "maxLength": 30 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "diamonds", "price", "active", "order", "createdAt", "updatedAt"]
+    },
+    "TopupOrder": {
+      "title": "TopupOrder",
+      "description": "Player diamond topup purchase order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "packageId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "packageTitle": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "diamonds": { "type": "number" },
+        "ffUid": { "type": "string", "minLength": 6, "maxLength": 16, "pattern": "^[0-9]{6,16}$" },
+        "ffName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "processing", "delivered", "rejected", "refunded"] },
+        "uidVerified": { "type": "boolean" },
+        "adminNote": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "packageId", "packageTitle", "diamonds", "ffUid", "ffName", "amount", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "MarketListing": {
+      "title": "MarketListing",
+      "description": "Free Fire ID buy and sell listing (public non-PII summary).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "ffLevel": { "type": "number" },
+        "rankTier": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "evoGuns": { "type": "string", "maxLength": 160 },
+        "uidMasked": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "price": { "type": "number" },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "buyerId": { "type": "string", "maxLength": 128 },
+        "buyerName": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending_approval", "available", "escrow", "sold", "rejected"] },
+        "imageUrl": { "type": "string", "maxLength": 65000 },
+        "photoCount": { "type": "number" },
+        "description": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "ffLevel", "rankTier", "uidMasked", "price", "sellerId", "sellerName", "status", "createdAt", "updatedAt"]
+    },
+    "MarketListingPhoto": {
+      "title": "MarketListingPhoto",
+      "description": "Compressed screenshot photo attached to a Free Fire ID listing (up to 20 photos).",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 65000 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "sellerId", "imageUrl", "order", "createdAt"]
+    },
+    "MarketOrder": {
+      "title": "MarketOrder",
+      "description": "Private escrow order for Free Fire ID Buy&Sell transfer.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "buyerContact": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["escrow", "completed", "refunded"] },
+        "adminNote": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "listingTitle", "sellerId", "buyerId", "buyerName", "buyerContact", "amount", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Admin and system audit trail entry.",
+      "type": "object",
+      "properties": {
+        "actor": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["admin", "user", "system"] },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actor", "role", "action", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/test/{testId}": {
+      "schema": { "$ref": "#/entities/TestConnection" },
+      "description": "Startup Firestore connection check document."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user account profiles, Free Fire IDs, and wallet balances."
+    },
+    "/publicPlayers/{userId}": {
+      "schema": { "$ref": "#/entities/PublicPlayer" },
+      "description": "Public non-PII player profiles and career leaderboard stats."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Tournament lobbies and schedules."
+    },
+    "/tournaments/{tournamentId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/RoomSecret" },
+      "description": "Protected Room ID and Password accessible only to joined players and admin."
+    },
+    "/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/Challenge" },
+      "description": "1v1 Lone Wolf and 4v4 Clash Squad custom room challenges."
+    },
+    "/challenges/{challengeId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ChallengeRoomSecret" },
+      "description": "Protected Room ID and Password accessible only to challenge creator, opponent, or admin."
+    },
+    "/registrations/{regId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Player tournament entry records keyed deterministically by tournamentId_userId."
+    },
+    "/publicRosters/{regId}": {
+      "schema": { "$ref": "#/entities/PublicRoster" },
+      "description": "Publicly visible slot numbers and IGNs per tournament."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/MatchResult" },
+      "description": "Published match results and winner payouts."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User wallet transaction ledger."
+    },
+    "/deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/DepositRequest" },
+      "description": "User deposit verification requests."
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "User withdrawal requests."
+    },
+    "/promoCodes/{promoId}": {
+      "schema": { "$ref": "#/entities/PromoCode" },
+      "description": "Promo codes for entry discounts and deposit bonuses."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Home dashboard promotional banners."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User and broadcast notifications."
+    },
+    "/tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets and admin replies."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Global app settings and policy documents."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Admin audit trail logs."
+    },
+    "/topupPackages/{packageId}": {
+      "schema": { "$ref": "#/entities/TopupPackage" },
+      "description": "Free Fire Diamond topup catalog packages."
+    },
+    "/topupOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/TopupOrder" },
+      "description": "Player diamond topup purchase orders."
+    },
+    "/marketListings/{listingId}": {
+      "schema": { "$ref": "#/entities/MarketListing" },
+      "description": "Free Fire ID Buy & Sell listings."
+    },
+    "/marketListings/{listingId}/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/MarketListingPhoto" },
+      "description": "Compressed gallery photos (up to 20) for a Free Fire ID listing."
+    },
+    "/marketOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/MarketOrder" },
+      "description": "Private escrow orders for ID Buy & Sell transfers."
+    },
+    "/roomShares/{shareCode}": {
+      "schema": { "$ref": "#/entities/RoomShare" },
+      "description": "Private share-code lookup for teammates to view Room ID & Password."
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/Game" },
+      "description": "Admin-managed games shown in Tournaments and Challenges tabs."
+    }
+  }
+}
